@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import shutil
 import time
 import urllib.request
 
@@ -21,7 +22,18 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from webcompanion import api as wc  # noqa: E402
+try:
+    from webcompanion import api as wc  # noqa: E402
+except ImportError:
+    # Run by a plain `python3 .../icons.py` (a forwarded verb over ssh, a service): run the same program again under
+    # uv, which fetches the daemon client its PEP 723 header names. ICONS_UNDER_UV stops a second try.
+    _uv = expand("~/.local/bin/uv")
+    if not os.access(_uv, os.X_OK):
+        _uv = shutil.which("uv") or ""
+    if _uv and not os.environ.get("ICONS_UNDER_UV") and os.path.basename(sys.argv[0]) == "icons.py":
+        os.environ["ICONS_UNDER_UV"] = "1"
+        os.execv(_uv, [_uv, "run", "-q", "--script", os.path.abspath(sys.argv[0])] + sys.argv[1:])
+    raise
 
 BACKOFF = (1, 2, 4, 8, 16, 30)
 
