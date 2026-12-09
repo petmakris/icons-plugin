@@ -1,0 +1,8 @@
+# What the test suite runs with; .githooks/pre-push and CLAUDE.md install from this one file.
+# The daemon client the program imports (webcompanion.api); the same floor icons.py declares.
+webcompanion>=1.1
+pytest==8.4.2
+pytest-xdist==3.8.0
+# The cutout and Keep tests; 2.0.2 is the last numpy for Python 3.9, and 11.3.0 the last Pillow for it.
+pillow==11.3.0
+numpy==2.0.2

@@ -1,0 +1,11 @@
+#!/bin/sh
+# icons <verb> [args...]: the shared icon library's program (skills/icons/icons.py), on PATH in every session.
+# Follows a link (`icons install` makes ~/.local/bin/icons) back to this folder.
+me="$0"
+while [ -L "$me" ]; do
+  dir="$(cd "$(dirname "$me")" && pwd)"
+  me="$(readlink "$me")"
+  case "$me" in /*) ;; *) me="$dir/$me" ;; esac
+done
+here="$(cd "$(dirname "$me")" && pwd)"
+exec uv run -q --script "$here/../skills/icons/icons.py" "$@"

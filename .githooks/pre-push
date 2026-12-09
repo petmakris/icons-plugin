@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the suite before a push, with an empty HOME so no local config or daemon is reachable; a red suite stops
+# the push. Enable once per checkout:
+#   git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+unset $(git rev-parse --local-env-vars)
+home=$(mktemp -d)
+trap 'rm -rf "$home"' EXIT
+uv run -q --python 3.12 --with-requirements requirements-test.txt env HOME="$home" python -m pytest -q -p no:cacheprovider || {
+  echo "pre-push: the suite failed; nothing pushed" >&2
+  exit 1
+}

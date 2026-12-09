@@ -1,0 +1,195 @@
+{
+ "at": "2026-12-17T12:52:00Z",
+ "awaiting": [],
+ "backend": "fake",
+ "budget": {
+  "backend": "fake",
+  "can_confirm": false,
+  "caps": {
+   "burst_images": 16,
+   "day_images": 30,
+   "day_usd": 3.0,
+   "month_images": 400,
+   "month_usd": 25.0
+  },
+  "ceiling": {
+   "burst_images": 16,
+   "day_images": 40,
+   "day_usd": 3.0,
+   "month_images": 400,
+   "month_usd": 25.0
+  },
+  "code": null,
+  "confirm_every_draw": false,
+  "fits": 4,
+  "google": {
+   "isolated": false,
+   "last_trueup": null,
+   "project": null,
+   "quota_verified_at": null
+  },
+  "left": {
+   "burst_images": 16,
+   "day_images": 30,
+   "day_usd": 3.0,
+   "month_images": 400,
+   "month_usd": 25.0
+  },
+  "limits": [
+   {
+    "after": 4,
+    "cap": 16,
+    "ceiling": 16,
+    "confirm_at": 11.2,
+    "key": "burst.images",
+    "label": "Burst",
+    "left": 16,
+    "level": "ok",
+    "pct": 0,
+    "pct_after": 25,
+    "rolling": "15 min",
+    "unit": "images",
+    "used": 0
+   },
+   {
+    "after": 8,
+    "cap": 30,
+    "ceiling": 40,
+    "confirm_at": 21.0,
+    "key": "day.images",
+    "label": "Day images",
+    "left": 26,
+    "level": "ok",
+    "pct": 13,
+    "pct_after": 26,
+    "resets": "2026-12-18T00:00:00+01:00",
+    "unit": "images",
+    "used": 4
+   },
+   {
+    "after": 0.552,
+    "cap": 3.0,
+    "ceiling": 3.0,
+    "confirm_at": 2.1,
+    "key": "day.usd",
+    "label": "Day dollars",
+    "left": 2.724,
+    "level": "ok",
+    "pct": 9,
+    "pct_after": 18,
+    "resets": "2026-12-18T00:00:00+01:00",
+    "unit": "usd",
+    "used": 0.276
+   },
+   {
+    "after": 22,
+    "cap": 400,
+    "ceiling": 400,
+    "confirm_at": 280.0,
+    "key": "month.images",
+    "label": "Month images",
+    "left": 382,
+    "level": "ok",
+    "pct": 4,
+    "pct_after": 5,
+    "resets": "2027-01-01T00:00:00+01:00",
+    "unit": "images",
+    "used": 18
+   },
+   {
+    "after": 1.579,
+    "cap": 25.0,
+    "ceiling": 25.0,
+    "confirm_at": 17.5,
+    "key": "month.usd",
+    "label": "Month dollars",
+    "left": 23.697,
+    "level": "ok",
+    "pct": 5,
+    "pct_after": 6,
+    "resets": "2027-01-01T00:00:00+01:00",
+    "unit": "usd",
+    "used": 1.303
+   },
+   {
+    "after": 4,
+    "cap": 12,
+    "ceiling": 80,
+    "key": "source:session",
+    "label": "Source: session",
+    "left": 12,
+    "level": "ok",
+    "pct": 0,
+    "pct_after": 33,
+    "resets": "2026-12-18T00:00:00+01:00",
+    "unit": "images",
+    "used": 0
+   }
+  ],
+  "needs": null,
+  "price": {
+   "image_usd": 0.069,
+   "label": "list price",
+   "measured_over": 4,
+   "measured_usd": 0.067
+  },
+  "problems": [],
+  "reasons": [],
+  "request": {
+   "est_usd": 0,
+   "model": "gemini-3.1-flash-image",
+   "n": 4,
+   "size": "1K",
+   "worst_usd": 0
+  },
+  "resets": {
+   "day": "2026-12-18T00:00:00+01:00",
+   "month": "2027-01-01T00:00:00+01:00"
+  },
+  "state": "ok",
+  "switch": {
+   "by": null,
+   "on": true,
+   "reason": "",
+   "requested": false,
+   "until": null
+  },
+  "text": "",
+  "ui": {
+   "banner": null,
+   "draw_enabled": true,
+   "draw_label": "Draw",
+   "tone": "plain"
+  },
+  "updated_at": "2026-12-17T13:52:00+01:00",
+  "used": {
+   "burst_images": 0,
+   "day_images": 0,
+   "day_usd": 0.0,
+   "month_images": 0,
+   "month_usd": 0.0
+  },
+  "valid_until": "2026-12-18T00:00:00+01:00"
+ },
+ "cap": 30,
+ "dirty": false,
+ "dirty_lines": [],
+ "draw": "fake",
+ "home": "home",
+ "key": false,
+ "measured": false,
+ "month_images": 18,
+ "month_usd": 1.303,
+ "page_hash": null,
+ "per_image": null,
+ "pid": "<pid>",
+ "today": 0,
+ "unpushed": {
+  "count": 0,
+  "hours": 0
+ },
+ "unpushed_alert_hours": 24.0,
+ "version": "1.0+<commit>",
+ "waiting": [],
+ "worker": true
+}

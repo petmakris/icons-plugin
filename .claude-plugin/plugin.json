@@ -1,0 +1,9 @@
+{
+  "name": "icons",
+  "version": "0.2.0",
+  "description": "Find, choose, draw and embed icons and pictures from one shared library: `icons find`, `icons embed`, `icons export`, and a picker page. Requires uv and Python 3.9+.",
+  "author": {
+    "name": "Petros Makris",
+    "url": "https://github.com/petmakris"
+  }
+}

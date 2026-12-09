@@ -1,0 +1,834 @@
+{
+ "history": [
+  {
+   "day": "2026-11-18",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-19",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-20",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-21",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-22",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-23",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-24",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-25",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-26",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-27",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-28",
+   "failed": 0,
+   "images": 4,
+   "kept": 0,
+   "not_kept": 4,
+   "usd": 0.276,
+   "usd_failed": 0.0,
+   "usd_kept": 0.0,
+   "usd_not_kept": 0.28
+  },
+  {
+   "day": "2026-11-29",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-11-30",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-01",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-02",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-03",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-04",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-05",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-06",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-07",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-08",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-09",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-10",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-11",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-12",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-13",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-14",
+   "failed": 0,
+   "images": 0,
+   "kept": 0,
+   "not_kept": 0,
+   "usd": 0.0,
+   "usd_failed": 0,
+   "usd_kept": 0,
+   "usd_not_kept": 0
+  },
+  {
+   "day": "2026-12-15",
+   "failed": 0,
+   "images": 8,
+   "kept": 0,
+   "not_kept": 8,
+   "usd": 0.544,
+   "usd_failed": 0.0,
+   "usd_kept": 0.0,
+   "usd_not_kept": 0.54
+  },
+  {
+   "day": "2026-12-16",
+   "failed": 1,
+   "images": 6,
+   "kept": 1,
+   "not_kept": 4,
+   "usd": 0.483,
+   "usd_failed": 0.08,
+   "usd_kept": 0.08,
+   "usd_not_kept": 0.32
+  },
+  {
+   "day": "2026-12-17",
+   "failed": 0,
+   "images": 4,
+   "kept": 0,
+   "not_kept": 4,
+   "usd": 0.276,
+   "usd_failed": 0.0,
+   "usd_kept": 0.0,
+   "usd_not_kept": 0.28
+  }
+ ],
+ "last_draw": {
+  "at": "2026-12-17T13:50:00+01:00",
+  "by": "page"
+ },
+ "last_month": {
+  "name": "Nov",
+  "usd": 0.276
+ },
+ "limit_history": {
+  "burst.images": {
+   "rows": [
+    {
+     "cap": 16,
+     "label": "17 Dec",
+     "used": 4
+    },
+    {
+     "cap": 16,
+     "label": "16 Dec",
+     "used": 6
+    },
+    {
+     "cap": 16,
+     "label": "15 Dec",
+     "used": 4
+    },
+    {
+     "cap": 16,
+     "label": "14 Dec",
+     "used": 0
+    },
+    {
+     "cap": 16,
+     "label": "13 Dec",
+     "used": 0
+    },
+    {
+     "cap": 16,
+     "label": "12 Dec",
+     "used": 0
+    },
+    {
+     "cap": 16,
+     "label": "11 Dec",
+     "used": 0
+    }
+   ],
+   "title": "Peak in 15 min"
+  },
+  "day.images": {
+   "rows": [
+    {
+     "cap": 30,
+     "label": "17 Dec",
+     "used": 4
+    },
+    {
+     "cap": 30,
+     "label": "16 Dec",
+     "used": 6
+    },
+    {
+     "cap": 30,
+     "label": "15 Dec",
+     "used": 8
+    },
+    {
+     "cap": 30,
+     "label": "14 Dec",
+     "used": 0
+    },
+    {
+     "cap": 30,
+     "label": "13 Dec",
+     "used": 0
+    },
+    {
+     "cap": 30,
+     "label": "12 Dec",
+     "used": 0
+    },
+    {
+     "cap": 30,
+     "label": "11 Dec",
+     "used": 0
+    }
+   ],
+   "title": "Last 7 days"
+  },
+  "day.usd": {
+   "rows": [
+    {
+     "cap": 3.0,
+     "label": "17 Dec",
+     "used": 0.276
+    },
+    {
+     "cap": 3.0,
+     "label": "16 Dec",
+     "used": 0.483
+    },
+    {
+     "cap": 3.0,
+     "label": "15 Dec",
+     "used": 0.544
+    },
+    {
+     "cap": 3.0,
+     "label": "14 Dec",
+     "used": 0.0
+    },
+    {
+     "cap": 3.0,
+     "label": "13 Dec",
+     "used": 0.0
+    },
+    {
+     "cap": 3.0,
+     "label": "12 Dec",
+     "used": 0.0
+    },
+    {
+     "cap": 3.0,
+     "label": "11 Dec",
+     "used": 0.0
+    }
+   ],
+   "title": "Last 7 days"
+  },
+  "month.images": {
+   "rows": [
+    {
+     "cap": 400,
+     "label": "Dec so far",
+     "used": 18
+    },
+    {
+     "cap": 400,
+     "label": "Nov",
+     "used": 4
+    }
+   ],
+   "title": "Months"
+  },
+  "month.usd": {
+   "rows": [
+    {
+     "cap": 25.0,
+     "label": "Dec so far",
+     "used": 1.303
+    },
+    {
+     "cap": 25.0,
+     "label": "Nov",
+     "used": 0.276
+    }
+   ],
+   "title": "Months"
+  },
+  "source:session": {
+   "rows": [
+    {
+     "cap": 12,
+     "label": "17 Dec",
+     "used": 0
+    },
+    {
+     "cap": 12,
+     "label": "16 Dec",
+     "used": 2
+    },
+    {
+     "cap": 12,
+     "label": "15 Dec",
+     "used": 0
+    },
+    {
+     "cap": 12,
+     "label": "14 Dec",
+     "used": 0
+    },
+    {
+     "cap": 12,
+     "label": "13 Dec",
+     "used": 0
+    },
+    {
+     "cap": 12,
+     "label": "12 Dec",
+     "used": 0
+    },
+    {
+     "cap": 12,
+     "label": "11 Dec",
+     "used": 0
+    }
+   ],
+   "title": "Last 7 days"
+  }
+ },
+ "log": [
+  {
+   "at": "2026-12-17T13:41:00+01:00",
+   "by": "worker",
+   "kind": "push",
+   "text": "Push failed: Icons: day images lowered 40 to 30 by session.",
+   "tone": "warn"
+  },
+  {
+   "at": "2026-12-17T13:41:00+01:00",
+   "by": "session",
+   "kind": "change",
+   "text": "Day images 40 to 30.",
+   "tone": ""
+  },
+  {
+   "at": "2026-12-17T13:41:00+01:00",
+   "by": "worker",
+   "kind": "push",
+   "text": "Push failed: Icons: drawing resumed by tty.",
+   "tone": "warn"
+  },
+  {
+   "at": "2026-12-17T13:41:00+01:00",
+   "by": "tty",
+   "kind": "resume",
+   "text": "Resumed.",
+   "tone": ""
+  },
+  {
+   "at": "2026-12-17T13:40:00+01:00",
+   "by": "worker",
+   "kind": "push",
+   "text": "Push failed: Icons: drawing paused by page: final live check, until 15:40.",
+   "tone": "warn"
+  },
+  {
+   "at": "2026-12-17T13:40:00+01:00",
+   "by": "page",
+   "kind": "pause",
+   "text": "Paused: final live check, until Thu 17 Dec 15:40.",
+   "tone": "bad"
+  }
+ ],
+ "month": {
+  "images": 18,
+  "kept": 1,
+  "kept_pct": 6,
+  "over_cap": false,
+  "pace_usd": 2.376059,
+  "per_kept_usd": 1.303,
+  "usd": 1.303
+ },
+ "month_name": "December",
+ "outcomes": {
+  "asked": 5,
+  "drawn": 17,
+  "failed": 1,
+  "kept": 1,
+  "not_kept": 16,
+  "not_kept_usd": 1.230611,
+  "retries_usd": 0.061,
+  "test": 4
+ },
+ "problems": [],
+ "recent": [
+  {
+   "at": "2026-12-17T13:50:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": null,
+   "n": 2,
+   "outcome": "not-kept",
+   "source": "page",
+   "style": "glossy",
+   "subject": "avocado",
+   "test": true,
+   "thumb": "drafts/r-0000/1.webp",
+   "usd": 0.0,
+   "usd_draw": 0.0,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-12-17T13:45:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": null,
+   "n": 2,
+   "outcome": "not-kept",
+   "source": "page",
+   "style": "glossy",
+   "subject": "red apple",
+   "test": true,
+   "thumb": "drafts/r-0000/1.webp",
+   "usd": 0.0,
+   "usd_draw": 0.0,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-12-17T09:30:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": 5,
+   "n": 4,
+   "outcome": "not-kept",
+   "source": "billpod-admin",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.276,
+   "usd_draw": 0.276,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-12-16T11:05:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": 4,
+   "n": 2,
+   "outcome": "not-kept",
+   "source": "session",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.138,
+   "usd_draw": 0.138,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-12-16T11:00:00+01:00",
+   "id": "r-0000",
+   "kept_n": 1,
+   "level": "ok",
+   "month_pct": 3,
+   "n": 4,
+   "outcome": "kept",
+   "source": "page",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.345,
+   "usd_draw": 0.276,
+   "usd_naming": 0.0,
+   "usd_retries": 0.069
+  },
+  {
+   "at": "2026-12-15T16:00:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": 2,
+   "n": 4,
+   "outcome": "not-kept",
+   "source": "mealy-admin",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.276,
+   "usd_draw": 0.276,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-12-15T10:10:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": 1,
+   "n": 4,
+   "outcome": "not-kept",
+   "source": "page",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.268,
+   "usd_draw": 0.276,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  },
+  {
+   "at": "2026-11-28T11:00:00+01:00",
+   "id": "r-0000",
+   "kept_n": null,
+   "level": "ok",
+   "month_pct": 1,
+   "n": 4,
+   "outcome": "not-kept",
+   "source": "page",
+   "style": "clay",
+   "subject": "r-0000",
+   "test": false,
+   "thumb": null,
+   "usd": 0.276,
+   "usd_draw": 0.276,
+   "usd_naming": 0.0,
+   "usd_retries": 0.0
+  }
+ ],
+ "retries_usd": 0.061,
+ "rules": {
+  "confirm_pct": 70,
+  "measured_note": "Measured $0.067 over 4 images; the set price is $0.069.",
+  "notify": true,
+  "per_request": 4,
+  "prices": [
+   {
+    "measured": null,
+    "model": "gemini-2.5-flash-image",
+    "size": "1K",
+    "usd": 0.041
+   },
+   {
+    "measured": null,
+    "model": "gemini-3-pro-image",
+    "size": "1K",
+    "usd": 0.136
+   },
+   {
+    "measured": 0.067,
+    "model": "gemini-3.1-flash-image",
+    "size": "1K",
+    "usd": 0.069
+   }
+  ],
+  "warn_pct": 50
+ },
+ "sources": [
+  {
+   "app": "Picker",
+   "cap": null,
+   "images": 8,
+   "kept": 1,
+   "per_kept_usd": 0.552,
+   "refused": 0,
+   "source": "page",
+   "today": 0,
+   "usd": 0.552
+  },
+  {
+   "app": "Billpod",
+   "cap": null,
+   "images": 4,
+   "kept": 0,
+   "per_kept_usd": null,
+   "refused": 0,
+   "source": "billpod-admin",
+   "today": 4,
+   "usd": 0.276
+  },
+  {
+   "app": "Mealy",
+   "cap": null,
+   "images": 4,
+   "kept": 0,
+   "per_kept_usd": null,
+   "refused": 0,
+   "source": "mealy-admin",
+   "today": 0,
+   "usd": 0.276
+  },
+  {
+   "app": "Claude",
+   "cap": 12,
+   "images": 2,
+   "kept": 0,
+   "per_kept_usd": null,
+   "refused": 0,
+   "source": "session",
+   "today": 0,
+   "usd": 0.138
+  }
+ ],
+ "test_today": 4,
+ "today": {
+  "images": 4,
+  "usd": 0.276,
+  "yesterday_images": 6,
+  "yesterday_usd": 0.483
+ },
+ "today_date": "2026-12-17",
+ "totals": {
+  "images": 18,
+  "kept": 1,
+  "per_kept_usd": 1.303,
+  "refused": 0,
+  "usd": 1.303
+ }
+}
