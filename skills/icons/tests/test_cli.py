@@ -184,3 +184,9 @@ def test_install_links_icons_and_the_link_runs_the_program(tmp_path):
                            env=dict(os.environ, ICONS_CONFIG=str(tmp_path / "none.json")))
     assert again.returncode in (0, 4), again.stderr
     assert '"proto"' in again.stdout
+
+
+def test_the_imaging_rerun_carries_the_daemon_client_like_the_script_header():
+    from skills.icons import cli
+    header = [l for l in open(cli.ICONS_PY).read().splitlines() if l.startswith("# dependencies")][0]
+    assert '"%s"' % cli.DAEMON_CLIENT in header

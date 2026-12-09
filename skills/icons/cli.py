@@ -32,6 +32,7 @@ from .copyout import NeedImaging
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICONS_PY = os.path.join(HERE, "icons.py")
 IMAGING = ["pillow==11.3.0", "numpy==2.0.2"]
+DAEMON_CLIENT = "webcompanion>=1.1"   # the same floor as icons.py's PEP 723 header; `uv run python` does not read it
 IMAGING_PYTHON = "3.12"
 
 HOME_VERBS = {"pick", "latest", "draw", "approve", "keep", "add", "retire", "restore", "status", "spend", "budget",
@@ -1364,7 +1365,7 @@ def rerun_with_imaging(argv):
     if not uv:
         raise IconsError(HOME_FAIL, "this verb needs Pillow and numpy, and uv is not installed to fetch them")
     env = dict(os.environ, ICONS_UV="1")
-    cmd = [uv, "run", "-q", "--python", IMAGING_PYTHON] + sum((["--with", d] for d in IMAGING), []) + \
+    cmd = [uv, "run", "-q", "--python", IMAGING_PYTHON] + sum((["--with", d] for d in IMAGING + [DAEMON_CLIENT]), []) + \
           ["python", ICONS_PY] + list(argv)
     os.execve(uv, cmd, env)
 
