@@ -1,7 +1,7 @@
 # icons
 
 A Claude Code plugin (`icons`, marketplace `icons`, source `./`): the `icons` program, its `/icons` skill and the
-picker page. Split out of claude-annotate on 9 December 2026 with `skills/icons/` and `bin/icons` unchanged in layout,
+picker page. Split out of claude-annotate (now glasshouse) on 9 December 2026 with `skills/icons/` and `bin/icons` unchanged in layout,
 because the code imports `skills.icons...`.
 
 - **Public repo.** No machine, host, company or account names in code, tests, docs or pictures. The page and its tests
