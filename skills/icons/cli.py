@@ -181,16 +181,52 @@ def do_embed(a, cfg, out):
     return code
 
 
+def published_catalog(lib, rows):
+    """The one object other programs read (`icons catalog --json`): the library's root and `library.json` fields, the
+    families in order, each licence's texts and every record with its 128 px file as an absolute `path`.
+    `commit` is the library's short HEAD (null outside git); a lock's version is `<version>+<commit>`."""
+    from .library import git
+
+    meta = lib.meta()
+    families = []
+    for s in meta.get("sets", []):
+        if s.get("family") and s["family"] not in families:
+            families.append(s["family"])
+    for e in rows:
+        if e.get("family") and e["family"] not in families:
+            families.append(e["family"])
+    licences = {}
+    for key, info in lib.licences().items():
+        texts = []
+        for name in info.get("files", []):
+            p = lib.path(os.path.join("licences", name))
+            if os.path.isfile(p):
+                with open(p, encoding="utf-8") as f:
+                    texts.append(f.read())
+        licences[key] = dict(info, texts=texts)
+    entries = [dict(e, path=lib.path(e["file128"])) if e.get("file128") else dict(e) for e in rows]
+    return {"library": lib.root, "schema": meta.get("schema"), "version": str(meta.get("version", "")),
+            "commit": git(lib.root, "rev-parse", "--short=7", "HEAD", check=False) or None,
+            "families": families, "sets": meta.get("sets", []), "licences": licences, "entries": entries}
+
+
+def do_root(a, cfg, out):
+    root = library_root(cfg)
+    out.data({"library": root, "exists": os.path.isfile(os.path.join(root, "library.json"))})
+    out.line(root)
+    return OK
+
+
 def do_catalog(a, cfg, out):
     from . import search
 
     lib = lib_here(cfg)
-    rows = [e for e in lib.catalog() if not e.get("retired")
+    rows = [e for e in lib.catalog() if (a.with_retired or not e.get("retired"))
             and (not a.style or e.get("style") == a.style)
             and (not a.set or e["ref"].split("/")[0] == a.set)
             and (not a.group or (e.get("group") or "").lower() == a.group.lower())]
     if out.json:
-        out.data(rows)
+        out.data(published_catalog(lib, rows))
         return OK
     for e in rows:
         if a.compact:
@@ -969,8 +1005,23 @@ def do_install(a, cfg, out):
         os.unlink(link)
     os.symlink(target, link)
     on_path = folder in os.environ.get("PATH", "").split(os.pathsep)
-    out.data({"ok": True, "link": link, "target": target, "on_path": on_path})
+    wrote = None
+    if a.library:
+        wrote = common.config_path()
+        given = {}
+        if os.path.isfile(wrote):
+            try:
+                with open(wrote, encoding="utf-8") as f:
+                    given = json.load(f)
+                assert isinstance(given, dict)
+            except (OSError, ValueError, AssertionError) as e:
+                raise IconsError(USAGE, "cannot read %s as a JSON object: %s" % (wrote, e))
+        given["library"] = os.path.abspath(common.expand(a.library))
+        common.write_atomic(wrote, json.dumps(given, ensure_ascii=False, indent=2) + "\n")
+    out.data({"ok": True, "link": link, "target": target, "on_path": on_path, "config": wrote})
     out.line("linked   %s -> %s" % (link, target))
+    if wrote:
+        out.line("library  %s written to %s" % (given["library"], wrote))
     if not on_path:
         out.line("note     %s is not on this PATH; add it to your shell profile" % folder)
     return OK
@@ -1056,8 +1107,11 @@ def do_import_lomem(a, cfg, out):
     if a.apply:
         from .copyout import imaging
         imaging()
-    ref = a.ref or cfg.get("lomem_ref") or "petros/next"
-    rep = importers.import_lomem(library_root(cfg), a.repo or cfg["lomem_repo"], ref=ref, apply=a.apply,
+    ref = a.ref or cfg.get("lomem_ref") or "main"
+    repo = a.repo or cfg.get("lomem_repo")
+    if not repo:
+        raise IconsError(USAGE, "no lomem repo: pass --repo <folder> or set lomem_repo in %s" % common.config_path())
+    rep = importers.import_lomem(library_root(cfg), repo, ref=ref, apply=a.apply,
                                  refresh=a.refresh)
     out.data(rep)
     if a.quiet:
@@ -1252,6 +1306,8 @@ def parser():
     s.add_argument("--style")
     s.add_argument("--group")
     s.add_argument("--set")
+    s.add_argument("--with-retired", action="store_true")
+    s = verb("root", do_root, "print the library folder (the setting; no default)")
     s = verb("show", do_show, "one record and its file")
     s.add_argument("ref")
     s = verb("uses", do_uses, "which apps' locks hold a picture")
@@ -1329,6 +1385,7 @@ def parser():
     verb("ping", do_ping, "a no-op that proves the program runs")
     s = verb("install", do_install, "link `icons` into a folder on your PATH (default ~/.local/bin)")
     s.add_argument("--to", help="the folder for the link")
+    s.add_argument("--library", help="the library folder, written to the config file as `library`")
     s = verb("test-library", do_test_library, "copy the library for test drawings (no remote, marked)")
     s.add_argument("dir", nargs="?")
     s = verb("sync", do_sync, "pull the library, push it (home), or clone it")

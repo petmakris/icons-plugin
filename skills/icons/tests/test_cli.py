@@ -190,3 +190,39 @@ def test_the_imaging_rerun_carries_the_daemon_client_like_the_script_header():
     from skills.icons import cli
     header = [l for l in open(cli.ICONS_PY).read().splitlines() if l.startswith("# dependencies")][0]
     assert '"%s"' % cli.DAEMON_CLIENT in header
+
+
+def test_catalog_json_is_the_published_object(env):
+    code, data, _ = run_json(["catalog"])
+    assert code == 0
+    assert data["library"] == os.path.abspath(env["lib"]) and data["schema"] == 1 and data["version"]
+    assert {"commit", "families", "sets", "licences", "entries"} <= set(data)
+    assert "Gemini clay" in data["families"]
+    e = next(x for x in data["entries"] if x["ref"] == "shared-clay/key")
+    assert os.path.isabs(e["path"]) and os.path.isfile(e["path"]) and e["file128"] in e["path"]
+    assert all(os.path.isfile(x["path"]) for x in data["entries"] if x.get("file128"))
+    assert data["licences"]["mit"]["texts"] and "MIT License" in data["licences"]["mit"]["texts"][0]
+
+
+def test_root_prints_the_library_folder(env):
+    code, out, _ = run(["root"])
+    assert (code, out.strip()) == (0, os.path.abspath(env["lib"]))
+    assert run_json(["root"])[1] == {"library": env["lib"], "exists": True}
+
+
+def test_no_library_set_is_a_clear_error(env):
+    set_config(env, library="")
+    code, _, err = run(["root"])
+    assert code == 4 and "library" in err and "install --library" in err
+
+
+def test_install_writes_the_library_setting(env, tmp_path):
+    code, data, _ = run_json(["install", "--to", str(tmp_path / "bin"), "--library", str(tmp_path / "lib2")])
+    assert code == 0 and data["config"] == env["cfg"]
+    assert json.load(open(env["cfg"]))["library"] == str(tmp_path / "lib2")
+    assert json.load(open(env["cfg"]))["home"] == "local"
+
+
+def test_import_lomem_without_a_repo_setting_asks_for_one(env):
+    code, _, err = run(["import-lomem"])
+    assert code == 2 and "lomem_repo" in err

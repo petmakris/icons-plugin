@@ -37,7 +37,7 @@ def commit_all(repo, msg):
 
 @pytest.fixture
 def lomem(env, tmp_path, monkeypatch):
-    """An upstream lomem with petros/next, and a clone of it (the repo the importer reads)."""
+    """An upstream lomem with main, and a clone of it (the repo the importer reads)."""
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
     up = tmp_path / "lomem-origin"
     lib = up / "tools/pictures/library"
@@ -71,7 +71,7 @@ def lomem(env, tmp_path, monkeypatch):
     places.mkdir(parents=True)
     (places / "places.json").write_text(json.dumps({"places": {
         "movementSource": {"picture": "fluent/watch"}, "snack": {"picture": "mealy-foods/almonds"}}}))
-    sh("git", "init", "-q", "-b", "petros/next", str(up))
+    sh("git", "init", "-q", "-b", "main", str(up))
     commit_all(up, "pictures")
     cache = tmp_path / "home/.cache/lomem/pictures/fluent"
     cache.mkdir(parents=True)
@@ -90,7 +90,7 @@ def lomem(env, tmp_path, monkeypatch):
 def test_the_dry_run_counts_and_writes_nothing(env, lomem):
     code, data, err = run_json(["import-lomem"])
     assert code == 0, err
-    assert data["source"] == "origin/petros/next" and data["dry_run"] is True
+    assert data["source"] == "origin/main" and data["dry_run"] is True
     assert data["free"] == {"fluent": 2} and data["own"] == {"mealy-foods": 1, "mealy-units": 1}
     assert data["thumbs"] == 2 and data["own_total"] == 2 and data["new"] == 4 and data["renamed"] == 0
     assert data["places"] == {"mealy": 2} and data["places_missing"] == []
@@ -138,7 +138,7 @@ def test_running_it_again_changes_nothing_and_reports_a_changed_source(env, lome
 
 def test_ref_reads_another_branch(env, lomem):
     run(["import-lomem", "--apply"])
-    sh("git", "-C", str(lomem["origin"]), "checkout", "-q", "-b", "petros/plan-x")
+    sh("git", "-C", str(lomem["origin"]), "checkout", "-q", "-b", "plan-x")
     cat_path = lomem["origin"] / "tools/pictures/library/catalog.json"
     cat = json.loads(cat_path.read_text())
     food = lomem["origin"] / "apps/mealy/backend/assets/food-pictures/figs.webp"
@@ -146,8 +146,8 @@ def test_ref_reads_another_branch(env, lomem):
     cat.append(dict(cat[2], ref="mealy-foods/figs", name="figs", file="apps/mealy/backend/assets/food-pictures/figs.webp"))
     cat_path.write_text(json.dumps(cat))
     commit_all(lomem["origin"], "figs")
-    code, data, _ = run_json(["import-lomem", "--apply", "--ref", "petros/plan-x"])
-    assert data["source"] == "origin/petros/plan-x" and data["new"] == 1
+    code, data, _ = run_json(["import-lomem", "--apply", "--ref", "plan-x"])
+    assert data["source"] == "origin/plan-x" and data["new"] == 1
     assert "mealy-foods/figs" in Library(env["lib"]).by_ref()
 
 

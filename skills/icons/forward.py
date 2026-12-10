@@ -150,7 +150,10 @@ def fetch_drafts(cfg, rids, root, run_=None):
     leave its files here too. {request id: number of drawings copied}; a request with no drafts on home is left
     out, and a member of the archive outside its own folder is refused."""
     run_ = run_ or subprocess.run
-    lib = remote_word((cfg.get("remote_library") or "~/projects/icons").rstrip("/"))
+    remote = cfg.get("remote_library") or cfg.get("library")
+    if not remote:
+        raise IconsError(USAGE, "config.json names no remote_library (the library's folder on home)")
+    lib = remote_word(remote.rstrip("/"))
     got = {}
     for rid in rids:
         folder = "drafts/%s" % rid

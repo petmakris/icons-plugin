@@ -1,6 +1,6 @@
 """Importers: `import-lomem` (lomem's picture library) and `import-env` (drawings kept elsewhere), design 4.3, T9.
 
-`import-lomem` reads a lomem ref (default `origin/petros/next`, or `--ref <branch>`) through a `git worktree`
+`import-lomem` reads a lomem ref (default `origin/main`, or `--ref <branch>`) through a `git worktree`
 on home, never a working tree. It is idempotent: it adds refs the library lacks, never rewrites one, and
 reports an own copy whose lomem source changed as `changed` (`--refresh` replaces those). Every ref stays
 as lomem wrote it. A dry run writes nothing.
@@ -180,7 +180,7 @@ def _built_128(data):
     return out.getvalue()
 
 
-def import_lomem(lib_root, repo, ref="petros/next", apply=False, refresh=False, fetch=True, fetch_url=None):
+def import_lomem(lib_root, repo, ref="main", apply=False, refresh=False, fetch=True, fetch_url=None):
     """Plan, and with `apply` do, the import. Returns the report the CLI prints (screen T9)."""
     repo = expand(repo)
     if not os.path.isdir(os.path.join(repo, ".git")) and not os.path.isfile(os.path.join(repo, ".git")):

@@ -2,8 +2,8 @@
 
 Stdlib only and Python 3.9-clean: the read verbs must run with nothing installed (design 12).
 
-The machine's settings are `~/.config/icons/config.json` (`ICONS_CONFIG` moves it), written by the
-person's own installer, never by this public plugin: it names the home machine, the library folder, the
+The machine's settings are `~/.config/icons/config.json` (`ICONS_CONFIG` moves it), written by
+`icons install --library <folder>` or by the person's own installer: it names the home machine, the library folder, the
 program path on home and the command that reads the Gemini key. Without the file this machine is its own
 home and holds no key command.
 """
@@ -38,9 +38,9 @@ REF_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUEST_RE = re.compile(r"^r-[0-9a-f]{4,8}$")
 DEFAULTS = {
     "home": "local",
-    "library": "~/projects/icons",
+    "library": "",
     "remote_cli": "",
-    "remote_library": "~/projects/icons",
+    "remote_library": "",
     "remote_state": "~/.local/state/icons",
     "key_command": "",
     # The budget's own numbers live in budget.json (budget.py). These keys change only by a hand edit of this file.
@@ -53,8 +53,8 @@ DEFAULTS = {
     "unpushed_alert_hours": 24,
     "refuse_accounts": [],
     "accounts_file": "~/.config/env/claude-accounts",
-    "lomem_repo": "~/projects/lomem",
-    "lomem_ref": "petros/next",
+    "lomem_repo": "",
+    "lomem_ref": "main",
     "library_remote": "",
     "link": "",
 }
@@ -111,7 +111,12 @@ def state_dir():
 
 
 def library_root(cfg=None):
-    return expand(os.environ.get("ICON_LIBRARY") or (cfg or config())["library"])
+    """The library folder: `ICON_LIBRARY`, else the `library` setting. No default path: an unset one is a clear error."""
+    root = os.environ.get("ICON_LIBRARY") or (cfg or config()).get("library")
+    if not root:
+        raise IconsError(NO_LIBRARY, "no icon library is set. Put its folder in %s as \"library\" "
+                         "(icons install --library <folder>), or export ICON_LIBRARY" % config_path())
+    return expand(root)
 
 
 def now():

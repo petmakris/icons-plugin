@@ -131,7 +131,7 @@ class DaemonBackend:
         if cfg.get("link"):
             return cfg["link"].rstrip("/") + "/"
         from webcompanion import devdomains
-        base = devdomains.webcompanion_url(expand("~/projects/env/bin/@devdomains"))
+        base = devdomains.webcompanion_url("@devdomains")  # optional: by name on PATH
         if not base:
             try:
                 base = "http://127.0.0.1:%d" % int(wc.load_config()["port"])

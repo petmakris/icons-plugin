@@ -27,7 +27,7 @@ Let a person choose between candidates on a page, or draw a missing one.
 
 The last line puts `icons` on a plain terminal's PATH (`~/.local/bin/icons`); inside a Claude session the plugin already provides it. You need [uv](https://docs.astral.sh/uv/) and Python 3.9+. Then `icons doctor` checks the machine.
 
-This plugin is the program. The pictures live in a separate git repository of your own, a clone of an icon library at `~/projects/icons` (change it with `library` in `~/.config/icons/config.json`, or `ICON_LIBRARY`). The plugin never ships pictures.
+This plugin is the program. The pictures live in a separate git repository of your own, a clone of an icon library. The plugin assumes no folder for it: set it with `icons install --library <folder>` (writes `library` in `~/.config/icons/config.json`) or `ICON_LIBRARY`; until then every verb that needs it says so. The plugin never ships pictures.
 
 ## What it does
 
@@ -85,3 +85,24 @@ uv run -q --python 3.12 --with-requirements requirements-test.txt python -m pyte
 The suite runs against a 20-picture fixture library of plain shapes (`skills/icons/contract/library`). The picker page's pictures above come from it: `uv run --with playwright python skills/icons/static/tests/shots.py --out .scratch/shots`.
 
 MIT licensed.
+
+## Config keys and published answers
+
+`~/.config/icons/config.json` (`ICONS_CONFIG` moves it). No key has a path default in code.
+
+| key | meaning |
+|---|---|
+| `library` | the library folder (also `ICON_LIBRARY`); unset is an error that names this key |
+| `home` | `local`, or the ssh name of the machine that draws |
+| `remote_cli`, `remote_library` | the program and the library on home (`remote_library` falls back to `library`) |
+| `lomem_repo`, `lomem_ref` | the repository `import-lomem` and `check --against` read, a subject folder with no default; the ref defaults to `main` |
+| `key_command`, `daily_cap`, `confirm_from`, `auto_approve_from`, `notify`, `link`, ... | see `skills/icons/SKILL.md` |
+
+The tray-page link is found with `@devdomains` by name on `PATH` when it is there (optional), else loopback.
+
+Other programs read the library only through these verbs, never by its path:
+
+- `icons root [--json]` prints the library folder (`{"library", "exists"}`).
+- `icons catalog --json [--style S] [--set S] [--group G] [--with-retired]` answers one object: `library` (absolute root),
+  `schema`, `version`, `commit` (short HEAD or null), `families` (in order), `sets`, `licences` (each key's `library.json` fields
+  plus `texts`, the licence files' contents) and `entries` (every record of the catalog, each with `path`, the absolute 128 px file).

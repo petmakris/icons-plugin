@@ -269,7 +269,9 @@ def sync(root, cfg, push=False, bootstrap=False, is_home=True):
             return {"library": root, "action": "present"}
         sources = []
         if not is_home and cfg.get("home"):
-            sources.append(("%s over ssh" % cfg["home"], "%s:%s" % (cfg["home"], cfg.get("remote_library") or "~/projects/icons")))
+            remote = cfg.get("remote_library") or cfg.get("library")
+            if remote:
+                sources.append(("%s over ssh" % cfg["home"], "%s:%s" % (cfg["home"], remote)))
         if cfg.get("library_remote"):
             sources.append(("GitHub", cfg["library_remote"]))
         if not sources:

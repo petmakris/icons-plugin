@@ -17,7 +17,7 @@ def mac(env):
 
 
 def test_the_forward_line_is_ssh_with_an_absolute_program_path(env):
-    cfg = dict(common.DEFAULTS, home="hub", remote_cli=REMOTE)
+    cfg = dict(common.DEFAULTS, home="hub", remote_cli=REMOTE, remote_library="~/stock/icons")
     assert forward.line(cfg, "pick", ["bank, wallet", "--for", "billpod categories"]) == [
         "ssh", "-o", "ServerAliveInterval=30", "hub",
         "python3 ~/.local/share/icons-service/code/skills/icons/icons.py pick 'bank, wallet' --for 'billpod categories'"]
@@ -264,22 +264,23 @@ sys.exit(subprocess.run(["sh", "-c", remote], env=dict(os.environ, HOME=home)).r
 
 
 def fake_ssh(env, monkeypatch):
-    """A fake `ssh` on PATH and its home folder, with the library at ~/projects/icons there."""
+    """A fake `ssh` on PATH and its home folder, with the library at ~/stock/icons there."""
     bin_dir = env["tmp"] / "bin"
     bin_dir.mkdir()
     (bin_dir / "ssh").write_text(FAKE_SSH)
     (bin_dir / "ssh").chmod(0o755)
     home = env["tmp"] / "hub-home"
-    (home / "projects").mkdir(parents=True)
+    (home / "stock").mkdir(parents=True)
     monkeypatch.setenv("PATH", "%s%s%s" % (bin_dir, os.pathsep, os.environ["PATH"]))
     monkeypatch.setenv("FAKE_SSH_HOME", str(home))
     mac(env)
+    set_config(env, remote_library="~/stock/icons")
     return home
 
 
 def test_a_forwarded_draw_brings_its_candidate_files_into_this_machines_drafts(env, monkeypatch):
     home = fake_ssh(env, monkeypatch)
-    drafts = home / "projects" / "icons" / "drafts" / "r-dd2d"
+    drafts = home / "stock" / "icons" / "drafts" / "r-dd2d"
     drafts.mkdir(parents=True)
     for n in range(1, 5):
         (drafts / ("%d.webp" % n)).write_bytes(b"picture %d" % n)
@@ -299,7 +300,7 @@ def test_a_forwarded_draw_brings_its_candidate_files_into_this_machines_drafts(e
 def test_a_forwarded_keep_leaves_this_machines_clone_at_the_new_commit(env, monkeypatch, tmp_path):
     from skills.icons.tests.kit import git_init, git_out
     home = fake_ssh(env, monkeypatch)
-    hub_lib = home / "projects" / "icons"
+    hub_lib = home / "stock" / "icons"
     import shutil
     shutil.copytree(env["lib"], hub_lib)
     git_init(hub_lib)
@@ -322,7 +323,7 @@ def test_a_draft_archive_with_a_file_outside_its_own_folder_is_refused(env):
         info.size = 4
         tar.addfile(info, io.BytesIO(b"evil"))
     answer = subprocess.CompletedProcess([], 0, stdout=buf.getvalue(), stderr=b"")
-    cfg = dict(common.DEFAULTS, home="hub", remote_cli=REMOTE)
+    cfg = dict(common.DEFAULTS, home="hub", remote_cli=REMOTE, remote_library="~/stock/icons")
     with pytest.raises(common.IconsError) as e:
         forward.fetch_drafts(cfg, ["r-dd2d"], env["lib"], run_=lambda cmd, **kw: answer)
     assert "refused a draft archive from hub: drafts/r-dd2d/../../evil.txt" in e.value.message
